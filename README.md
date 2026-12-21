@@ -36,7 +36,6 @@ Automatic deploys on every push to `main`:
 
 1. Create a GitHub repository and push this project to it as `main`:
    ```sh
-   git branch -M main
    git remote add origin <your-repository-url>
    git push -u origin main
    ```
