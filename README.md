@@ -1,43 +1,77 @@
-# Astro Starter Kit: Minimal
+# Crumbelina
+
+Static one-page website for Crumbelina Artisan Bakery, built with Astro and Tailwind CSS from the
+[Figma design](https://www.figma.com/design/D0nKa9MnyPCxhLVMBCjs5k/crumbelina?node-id=0-1).
+
+Needs Node.js 22.23.4 or higher (even-numbered major versions only).
+
+## Run
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev        # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Build and preview
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build      # static site in dist/
+npm run preview
+npx cf dev         # the same, through Cloudflare's CLI
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The build downloads the fonts (Nunito and Pacifico) from Google Fonts and self-hosts them, so it
+needs an internet connection.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Deploy (Cloudflare Workers)
 
-Any static assets, like images, can be placed in the `public/` directory.
+First time, from your own machine:
 
-## 🧞 Commands
+```sh
+npx cf auth login
+npx cf deploy      # builds, deploys and prints the URL
+```
 
-All commands are run from the root of the project, from a terminal:
+Automatic deploys on every push to `main`:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Create a GitHub repository and push this project to it as `main`:
+   ```sh
+   git branch -M main
+   git remote add origin <your-repository-url>
+   git push -u origin main
+   ```
+2. In the Cloudflare dashboard: **Compute > Workers & Pages > Create application**, import the repository.
+3. Build command `npx cf build`, deploy command `npx cf deploy --prebuilt`.
+4. Add the build variables below, then **Save and Deploy**.
 
-## 👀 Want to learn more?
+Keep `output: 'static'` in `astro.config.mjs`. Without it, `cf` tries to add the
+`@astrojs/cloudflare` adapter, which this site does not use.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Settings
+
+Copy `.env.example` to `.env` for local builds. In Cloudflare, add the same names as **build**
+variables (they are read when the site is built).
+
+| Variable | Purpose |
+| --- | --- |
+| `PUBLIC_GA_ID` | Google Analytics 4 measurement ID. No script is added when empty. |
+| `PUBLIC_CLARITY_ID` | Microsoft Clarity project ID. No script is added when empty. |
+| `SITE_URL` | Full site address. Enables the canonical URL and Open Graph image. |
+
+## Update content
+
+| What | Where |
+| --- | --- |
+| Products, prices, contact details, nav, highlight band | `src/data/site.ts` |
+| Social, full-menu and video links | `links` in `src/data/site.ts` |
+| Headings and paragraphs | the matching file in `src/components/` |
+| Page title and description | `src/pages/index.astro` |
+| Images | replace files in `src/assets/images/` |
+| Colours and fonts | `src/styles/global.css`, `astro.config.mjs` |
+
+## Not finished yet
+
+- The contact form does not send anything. It needs a form service or backend to be chosen.
+- Social, "View full menu" and story video links are empty (`src/data/site.ts`).
+- The contact details look like placeholders and should be confirmed.
+- Once the domain is known: set `SITE_URL`, add a sitemap and list it in `public/robots.txt`.
