@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/images/hero-cupcakes.png';
+import dots from '../assets/icons/hero-dots.svg';
+---
+
+<section class="relative" aria-labelledby="hero-title">
+  <div class="max-w-page mx-auto flex flex-col gap-6 px-5 pt-6 pb-8 max-lg:max-w-[600px] lg:max-w-[1200px] lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:px-10 lg:pt-16 lg:pb-[67px]">
+    <div class="flex flex-col gap-2 lg:max-w-[501px] lg:gap-0">
+      <p class="text-caramel tracking-kicker text-xs leading-[17px] font-semibold lg:text-sm lg:leading-[19px]">
+        ARTISAN BAKERY · NOW OPEN
+      </p>
+      <h1 id="hero-title" class="font-display text-chocolate text-[clamp(2.25rem,11.8vw,2.875rem)] leading-[1.24] lg:mt-2.5 lg:text-[clamp(3.5rem,5.86vw,4.6875rem)] lg:leading-[1.333]">
+        Fresh from our <br class="hidden lg:inline" />oven, with love
+      </h1>
+      <p class="text-muted text-base leading-6 lg:mt-[22px] lg:max-w-[454px] lg:text-lg lg:leading-[normal]">
+        We just launched! Warm cookies, fudgy brownies and creamy cupcakes, baked in small batches. A little magic in every bite.
+      </p>
+    </div>
+
+    <div class="border-chocolate aspect-[350/272] overflow-hidden rounded-[14px] border-2 shadow-[2px_8px_0_0_var(--color-chocolate)] lg:-mt-[23px] lg:mr-[19px] lg:aspect-auto lg:h-[394px] lg:w-[508px] lg:max-w-[50%] lg:shrink-0 lg:rounded-[20px]">
+      <Image
+        src={hero}
+        alt="A box of twelve cupcakes topped with swirls of cream, berries and flowers"
+        widths={[360, 540, 692]}
+        sizes="(min-width: 1024px) 508px, (min-width: 640px) 560px, calc(100vw - 40px)"
+        loading="eager"
+        fetchpriority="high"
+        class="size-full object-cover lg:object-[50%_63%]"
+      />
+    </div>
+  </div>
+
+  <!-- Decorative: the design shows three pager dots but only one hero image. -->
+  <img src={dots.src} alt="" width="10" height="56" class="absolute top-[82px] right-2.5 hidden min-[1280px]:block" />
+</section>

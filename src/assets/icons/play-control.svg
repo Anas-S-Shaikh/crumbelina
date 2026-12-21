@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Play control" clip-path="url(#clip0_0_28)">
+<circle id="Ellipse 1" cx="50" cy="50" r="50" fill="#FFD5C2" fill-opacity="0.4"/>
+<circle id="Ellipse 2" cx="50" cy="50" r="34.5" fill="#FFD5C2"/>
+<g id="play_arrow_filled">
+<path id="icon" d="M45.6667 57.5833V42.4167L57.5833 50L45.6667 57.5833Z" fill="#692D14"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_28">
+<rect width="100" height="100" fill="white"/>
+</clipPath>
+</defs>
+</svg>

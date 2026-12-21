@@ -1,0 +1,40 @@
+---
+import { links } from '../data/site';
+import instagramDark from '../assets/icons/instagram-header.svg';
+import facebookDark from '../assets/icons/facebook-header.svg';
+import instagramLight from '../assets/icons/instagram-footer.svg';
+import facebookLight from '../assets/icons/facebook-footer.svg';
+
+interface Props {
+  tone: 'dark' | 'light';
+  class?: string;
+}
+
+const { tone, class: className } = Astro.props;
+
+const profiles = [
+  { name: 'Instagram', href: links.instagram, icon: tone === 'dark' ? instagramDark : instagramLight },
+  { name: 'Facebook', href: links.facebook, icon: tone === 'dark' ? facebookDark : facebookLight },
+];
+---
+
+<ul class:list={['flex items-center', className]}>
+  {
+    profiles.map(({ name, href, icon }) => {
+      // Until a URL is set in src/data/site.ts the icon is shown but is not a link.
+      const Tag = href ? 'a' : 'span';
+      return (
+        <li>
+          <Tag
+            class="flex size-11 items-center justify-center"
+            {...href
+              ? { href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Crumbelina on ${name}` }
+              : {}}
+          >
+            <img src={icon.src} alt={href ? '' : name} width="24" height="24" />
+          </Tag>
+        </li>
+      );
+    })
+  }
+</ul>

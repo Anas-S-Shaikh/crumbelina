@@ -1,0 +1,27 @@
+---
+import ProductCard from './ProductCard.astro';
+import { links, products } from '../data/site';
+
+const MenuTag = links.fullMenu ? 'a' : 'button';
+---
+
+<section id="treats" aria-labelledby="treats-title" class="max-w-page mx-auto flex flex-col items-center gap-[22px] px-5 pt-11 pb-10 max-lg:max-w-[600px] lg:max-w-[1200px] lg:gap-10 lg:px-10 lg:pt-20 lg:pb-20">
+  <div class="flex w-full flex-col gap-1 text-center lg:mb-2.5 lg:gap-0">
+    <p class="text-caramel tracking-kicker text-xs leading-[17px] font-semibold lg:text-sm lg:leading-[19px]">OUR MENU</p>
+    <h2 id="treats-title" class="font-display text-chocolate text-[clamp(1.6rem,8.2vw,2rem)] leading-[44px] lg:-mt-[7px] lg:text-[42px] lg:leading-[100px]">
+      Sweet little favourites
+    </h2>
+  </div>
+
+  <ul class="grid w-full gap-3.5 lg:grid-cols-3 lg:gap-[24.5px]">
+    {products.map((product) => <li><ProductCard product={product} /></li>)}
+  </ul>
+
+  <!-- TODO: set links.fullMenu in src/data/site.ts; until then this button does nothing. -->
+  <MenuTag
+    class="border-cocoa text-cocoa flex h-11 w-[170px] items-center justify-center rounded-full border text-[15px] font-bold lg:h-[50px] lg:w-[180px] lg:text-lg"
+    {...links.fullMenu ? { href: links.fullMenu } : { type: 'button' }}
+  >
+    View full menu
+  </MenuTag>
+</section>

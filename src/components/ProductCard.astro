@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../data/site';
+
+interface Props {
+  product: Product;
+}
+
+const { name, description, price, image, alt, crop } = Astro.props.product;
+---
+
+<article class="border-caramel flex h-full flex-col gap-3 overflow-hidden rounded-2xl border bg-white px-3 pt-3 pb-[15px] lg:min-h-[506px] lg:gap-5 lg:rounded-[20px] lg:px-[19px] lg:pt-[19px]">
+  <div class="h-[220px] overflow-hidden rounded-[14px] bg-[#d1d1d1] lg:h-[280px] lg:rounded-[20px]">
+    <Image
+      src={image}
+      alt={alt}
+      widths={[360, 540, 720, image.width]}
+      sizes="(min-width: 1024px) 317px, (min-width: 640px) 534px, calc(100vw - 66px)"
+      class:list={['size-full object-cover', crop]}
+    />
+  </div>
+  <div class="flex flex-col gap-1 px-1 lg:px-0">
+    <h3 class="text-xl leading-[27px] font-bold lg:text-[22px] lg:leading-[30px]">{name}</h3>
+    <p class="text-muted text-[15px] leading-[21px] lg:mt-1.5 lg:min-h-[49px] lg:text-lg lg:leading-[normal]">{description}</p>
+    <p class="text-xl leading-[27px] font-bold lg:mt-[21px] lg:text-[28px] lg:leading-[38px]">{price}</p>
+  </div>
+</article>

@@ -1,0 +1,36 @@
+---
+// Each script is rendered only when its ID is set (see .env.example).
+const gaId = import.meta.env.PUBLIC_GA_ID;
+const clarityId = import.meta.env.PUBLIC_CLARITY_ID;
+---
+
+{
+  gaId && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId);
+      </script>
+    </>
+  )
+}
+{
+  clarityId && (
+    <script is:inline define:vars={{ clarityId }}>
+      window.clarity =
+        window.clarity ||
+        function () {
+          (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.clarity.ms/tag/' + clarityId;
+      document.head.appendChild(tag);
+    </script>
+  )
+}

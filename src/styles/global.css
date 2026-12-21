@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. The Figma file defines no variables or styles, so the names
+ * here are descriptive; the values are taken from the design layers.
+ */
+@theme {
+  --color-cream: #fdf5ea;
+  --color-blush: #fbe3dc;
+  --color-peach: #ffd5c2;
+  --color-chocolate: #692d14;
+  --color-cocoa: #6b3a24;
+  --color-label: #662e11;
+  --color-caramel: #a3532f;
+  --color-caramel-strong: #a0512e; /* small caramel text on blush */
+  --color-divider: #ca8262;
+  --color-muted: #696969;
+
+  --tracking-kicker: 0.12em;
+
+  /* 1280 frame minus the 80px gutters */
+  --container-page: 1120px;
+}
+
+@theme inline {
+  --font-body: var(--font-nunito);
+  --font-display: var(--font-pacifico);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-body text-black;
+    line-height: normal;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-caramel);
+    outline-offset: 3px;
+  }
+
+  /* Focus rings need a light colour on the dark sections. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-peach);
+  }
+}
+
+/* Auto-scrolling highlights band ("auto-slider" in Figma). */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# TODO: add a "Sitemap:" line once the domain is known.

@@ -1,0 +1,53 @@
+---
+import { Font, getImage } from 'astro:assets';
+import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
+import ogSource from '../assets/images/hero-cupcakes.png';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+// Absolute URLs need the domain (SITE_URL, see astro.config.mjs).
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const og = Astro.site ? await getImage({ src: ogSource, format: 'jpg', width: 692 }) : undefined;
+const ogImage = og && Astro.site ? new URL(og.src, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#692d14" />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Crumbelina" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta name="twitter:card" content="summary_large_image" />}
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <Font
+      cssVariable="--font-nunito"
+      preload={[{ weight: 400, style: 'normal', subset: 'latin' }]}
+    />
+    <Font cssVariable="--font-pacifico" preload />
+
+    <Analytics />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

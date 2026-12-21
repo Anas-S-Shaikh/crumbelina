@@ -1,0 +1,25 @@
+---
+import { highlights } from '../data/site';
+import star from '../assets/icons/star.svg';
+
+// Two identical halves make the loop seamless; each half repeats the list so it
+// is wider than large screens. Only the first copy is read by screen readers.
+const copies = Array.from({ length: 6 }, (_, i) => i);
+---
+
+<div class="marquee bg-chocolate flex h-[72px] items-center overflow-hidden lg:h-20">
+  <div class="marquee-track flex w-max">
+    {
+      copies.map((copy) => (
+        <ul class="flex shrink-0 items-center" aria-hidden={copy > 0 ? 'true' : undefined}>
+          {highlights.map((text) => (
+            <li class="flex items-center gap-[18px] pl-[13px] text-[15px] font-semibold whitespace-nowrap text-white italic pr-3.5 lg:gap-6 lg:text-base">
+              <img src={star.src} alt="" width="25" height="25" class="size-[22px] lg:size-[25px]" />
+              {text}
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
