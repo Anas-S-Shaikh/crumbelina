@@ -19,7 +19,7 @@ const PlayTag = links.storyVideo ? 'a' : 'button';
   <!-- TODO: video cover image and video are not in the design; set links.storyVideo in src/data/site.ts. -->
   <div class="border-chocolate bg-caramel flex h-[313px] w-[248px] shrink-0 items-center justify-center rounded-t-[142px] border-[5px] lg:ml-[69px] lg:h-[440px] lg:w-[349px] lg:rounded-t-[200px] lg:border-[7px]">
     <PlayTag
-      class="rounded-full lg:-mt-[82px]"
+      class="rounded-full"
       {...links.storyVideo
         ? { href: links.storyVideo, target: '_blank', rel: 'noopener noreferrer' }
         : { type: 'button' }}
