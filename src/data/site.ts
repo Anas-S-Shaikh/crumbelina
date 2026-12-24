@@ -5,7 +5,7 @@ import brownie from '../assets/images/hazelnut-brownie.jpg';
 import cupcake from '../assets/images/cream-swirl-cupcake.jpg';
 
 export const links = {
-  instagram: '', // TODO: Instagram profile URL (not given in the design)
+  instagram: 'https://www.instagram.com/crumbelina.in', // from the designer
   facebook: '', // TODO: Facebook page URL (not given in the design)
   fullMenu: '', // TODO: destination for "View full menu" (not given in the design)
   storyVideo: '', // TODO: "Our Story" video URL (not given in the design)
