@@ -7,14 +7,14 @@ import cupcake from '../assets/images/cream-swirl-cupcake.jpg';
 export const links = {
   instagram: 'https://www.instagram.com/crumbelina.in', // from the designer
   facebook: '', // TODO: Facebook page URL (not given in the design)
-  fullMenu: '', // TODO: destination for "View full menu" (not given in the design)
+  fullMenu: '/menu/', // TODO: "Coming soon" page for now; replace with the real menu
   storyVideo: '', // TODO: "Our Story" video URL (not given in the design)
 };
 
 export const nav = [
-  { label: 'Treats', href: '#treats' },
-  { label: 'Our Story', href: '#our-story' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Treats', href: '/#treats' },
+  { label: 'Our Story', href: '/#our-story' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export const highlights = [

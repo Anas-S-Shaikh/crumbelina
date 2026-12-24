@@ -2,11 +2,17 @@
 import SocialLinks from './SocialLinks.astro';
 import { contact, nav } from '../data/site';
 
+interface Props {
+  /** Background of the section above, which shows behind the rounded corners. */
+  behind?: string;
+}
+
+const { behind = 'bg-cream lg:bg-blush' } = Astro.props;
+
 const heading = 'text-[15px] leading-5 font-bold text-white lg:text-base lg:leading-[22px]';
 ---
 
-<!-- The wrapper colour shows behind the rounded corners. -->
-<div class="bg-cream lg:bg-blush">
+<div class={behind}>
   <footer class="on-dark bg-chocolate rounded-t-3xl text-white lg:rounded-t-[60px]">
     <div class="max-w-page mx-auto px-5 pt-7 pb-[25px] max-lg:max-w-[600px] lg:max-w-[1200px] lg:px-10 lg:pt-[52px] lg:pb-[49px]">
       <div class="grid grid-cols-2 grid-rows-[auto_auto_auto] gap-x-[18px] lg:min-h-[205px] lg:grid-cols-[383fr_192fr_188fr_357fr] lg:grid-rows-1 lg:gap-x-0">

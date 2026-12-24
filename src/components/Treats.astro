@@ -17,7 +17,7 @@ const MenuTag = links.fullMenu ? 'a' : 'button';
     {products.map((product) => <li><ProductCard product={product} /></li>)}
   </ul>
 
-  <!-- TODO: set links.fullMenu in src/data/site.ts; until then this button does nothing. -->
+  <!-- The destination is links.fullMenu in src/data/site.ts. -->
   <MenuTag
     class="border-cocoa text-cocoa flex h-11 w-[170px] items-center justify-center rounded-full border text-[15px] font-bold lg:h-[50px] lg:w-[180px] lg:text-lg"
     {...links.fullMenu ? { href: links.fullMenu } : { type: 'button' }}

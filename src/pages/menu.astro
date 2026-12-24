@@ -1,0 +1,29 @@
+---
+// TODO: placeholder page, not in the design. Replace it when the full menu is ready.
+import Layout from '../layouts/Layout.astro';
+import Announcement from '../components/Announcement.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Full menu | Crumbelina Artisan Bakery"
+  description="Our full menu is coming soon."
+  noindex
+>
+  <div class="flex min-h-dvh flex-col">
+    <div id="top" class="on-dark">
+      <Announcement />
+    </div>
+    <Header />
+    <main class="flex grow flex-col items-center justify-center px-5 py-20 text-center">
+      <p class="text-caramel tracking-kicker text-xs leading-[17px] font-semibold lg:text-sm lg:leading-[19px]">OUR MENU</p>
+      <h1 class="font-display text-chocolate mt-2 text-[2.875rem] leading-[1.4] lg:text-[4.6875rem]">Coming soon</h1>
+      <p class="text-muted mt-3 text-base leading-6 lg:mt-8 lg:text-lg">Our full menu is on its way.</p>
+      <a href="/" class="border-cocoa text-cocoa mt-8 flex h-11 items-center justify-center rounded-full border px-8 text-[15px] font-bold lg:h-[50px] lg:text-lg">
+        Back to home
+      </a>
+    </main>
+    <Footer behind="bg-cream" />
+  </div>
+</Layout>
