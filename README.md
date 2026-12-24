@@ -71,6 +71,6 @@ variables (they are read when the site is built).
 ## Not finished yet
 
 - The contact form does not send anything. It needs a form service or backend to be chosen.
-- Social, "View full menu" and story video links are empty (`src/data/site.ts`).
+- Social, "View full menu" and story video links are empty (`src/data/site.ts`). The story section uses the hero cupcake photo as a placeholder until the designer sends the video and its cover image.
 - The contact details look like placeholders and should be confirmed.
 - Once the domain is known: set `SITE_URL`, add a sitemap and list it in `public/robots.txt`.

@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { links } from '../data/site';
+import placeholder from '../assets/images/hero-cupcakes.png';
 import playControl from '../assets/icons/play-control.svg';
 
 const PlayTag = links.storyVideo ? 'a' : 'button';
@@ -16,10 +18,21 @@ const PlayTag = links.storyVideo ? 'a' : 'button';
     </p>
   </div>
 
-  <!-- TODO: video cover image and video are not in the design; set links.storyVideo in src/data/site.ts. -->
-  <div class="border-chocolate bg-caramel flex h-[313px] w-[248px] shrink-0 items-center justify-center rounded-t-[142px] border-[5px] lg:ml-[69px] lg:h-[440px] lg:w-[349px] lg:rounded-t-[200px] lg:border-[7px]">
+  <!--
+    TODO: the designer will send the video and its cover image. Until then the cupcake photo is a
+    placeholder (as the designer asked). Replace it with the cover image, and set links.storyVideo
+    in src/data/site.ts.
+  -->
+  <div class="border-chocolate bg-caramel relative flex h-[313px] w-[248px] shrink-0 items-center justify-center overflow-hidden rounded-t-[142px] border-[5px] lg:ml-[69px] lg:h-[440px] lg:w-[349px] lg:rounded-t-[200px] lg:border-[7px]">
+    <Image
+      src={placeholder}
+      alt=""
+      widths={[248, 349, 500]}
+      sizes="(min-width: 1024px) 349px, 248px"
+      class="absolute inset-0 size-full object-cover"
+    />
     <PlayTag
-      class="rounded-full"
+      class="relative rounded-full"
       {...links.storyVideo
         ? { href: links.storyVideo, target: '_blank', rel: 'noopener noreferrer' }
         : { type: 'button' }}

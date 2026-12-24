@@ -1,10 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import hero from '../assets/images/hero-cupcakes.png';
-import dots from '../assets/icons/hero-dots.svg';
 ---
 
-<section class="relative" aria-labelledby="hero-title">
+<section aria-labelledby="hero-title">
   <div class="max-w-page mx-auto flex flex-col gap-6 px-5 pt-6 pb-8 max-lg:max-w-[600px] lg:max-w-[1200px] lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:px-10 lg:pt-16 lg:pb-[67px]">
     <div class="flex flex-col gap-2 lg:max-w-[501px] lg:gap-0">
       <p class="text-caramel tracking-kicker text-xs leading-[17px] font-semibold lg:text-sm lg:leading-[19px]">
@@ -30,7 +29,4 @@ import dots from '../assets/icons/hero-dots.svg';
       />
     </div>
   </div>
-
-  <!-- Decorative: the design shows three pager dots but only one hero image. -->
-  <img src={dots.src} alt="" width="10" height="56" class="absolute top-[205px] right-2.5 hidden min-[1280px]:block" />
 </section>
