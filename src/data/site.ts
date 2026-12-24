@@ -62,9 +62,9 @@ export const products: Product[] = [
 ];
 
 export const contact = {
-  // TODO: confirm these details; they look like placeholders.
+  // TODO: confirm the email and address; they look like placeholders.
   details: [
-    { label: 'Phone / Whatsapp', value: '+91 9876543210' },
+    { label: 'Phone / Whatsapp', value: '+91 7838365175' },
     { label: 'Email', value: 'crumbelina@support.com' },
     { label: 'Address', value: '7th sector, gurugram' },
     { label: 'Opening Hours', value: '11am to 10pm' },

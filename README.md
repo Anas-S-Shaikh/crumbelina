@@ -85,5 +85,5 @@ To change the receiving address, create a new key with that address and replace 
 - The contact form needs `PUBLIC_WEB3FORMS_KEY`, and its sending, success and error wording needs approval (it is not in the design).
 - "View full menu" opens a "Coming soon" page (`src/pages/menu.astro`) until the real menu is ready.
 - The Facebook and story video links are empty (`src/data/site.ts`). The story section uses the hero cupcake photo as a placeholder until the designer sends the video and its cover image.
-- The contact details look like placeholders and should be confirmed.
+- The contact email and address look like placeholders and should be confirmed.
 - Once the domain is known: set `SITE_URL`, add a sitemap and list it in `public/robots.txt`.
