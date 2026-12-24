@@ -55,7 +55,19 @@ variables (they are read when the site is built).
 | --- | --- |
 | `PUBLIC_GA_ID` | Google Analytics 4 measurement ID. No script is added when empty. |
 | `PUBLIC_CLARITY_ID` | Microsoft Clarity project ID. No script is added when empty. |
+| `PUBLIC_WEB3FORMS_KEY` | Web3Forms access key. The contact form shows an error on sending when empty. |
 | `SITE_URL` | Full site address. Enables the canonical URL and Open Graph image. |
+
+## Contact form
+
+Enquiries are sent by [Web3Forms](https://web3forms.com) to the email address the access key was
+created with. The key is visible in the page by design; it is not a password.
+
+1. Enter the bakery's email address at https://web3forms.com and copy the key from the email it sends.
+2. Set `PUBLIC_WEB3FORMS_KEY` in `.env` and as a build variable in Cloudflare, then rebuild.
+3. Send a test message from the site and check the inbox and the spam folder.
+
+To change the receiving address, create a new key with that address and replace the old one.
 
 ## Update content
 
@@ -70,7 +82,7 @@ variables (they are read when the site is built).
 
 ## Not finished yet
 
-- The contact form does not send anything. It needs a form service or backend to be chosen.
+- The contact form needs `PUBLIC_WEB3FORMS_KEY`, and its sending, success and error wording needs approval (it is not in the design).
 - Social, "View full menu" and story video links are empty (`src/data/site.ts`). The story section uses the hero cupcake photo as a placeholder until the designer sends the video and its cover image.
 - The contact details look like placeholders and should be confirmed.
 - Once the domain is known: set `SITE_URL`, add a sitemap and list it in `public/robots.txt`.

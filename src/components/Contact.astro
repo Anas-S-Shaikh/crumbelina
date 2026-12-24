@@ -1,6 +1,10 @@
 ---
 import { contact } from '../data/site';
 
+// Web3Forms emails each enquiry to the address the key was created with.
+// The key is public by design. See README.md, "Contact form".
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
+
 const label = 'block text-sm leading-5 text-label lg:text-lg lg:leading-[25px]';
 const field =
   'mt-1.5 block w-full rounded border border-caramel bg-white px-3 text-base lg:mt-[13px] lg:text-lg';
@@ -28,27 +32,82 @@ const field =
       </ul>
     </div>
 
-    <!--
-      TODO: the form does not send anything yet. It needs a form service or a
-      backend, which has to be agreed first. The button is type="button" so that
-      nothing typed here ends up in the page URL.
-    -->
-    <form class="rounded-2xl bg-white px-4 pt-[18px] pb-[18px] shadow-[2px_4px_5px_0_#0000002b] lg:mr-[31px] lg:w-[506px] lg:max-w-[52%] lg:shrink-0 lg:rounded-[20px] lg:px-6 lg:pt-10 lg:pb-8">
+    <!-- TODO: confirm the sending, success and error wording; it is not in the design. -->
+    <form data-contact-form action="https://api.web3forms.com/submit" method="post" class="rounded-2xl bg-white px-4 pt-[18px] pb-[18px] shadow-[2px_4px_5px_0_#0000002b] lg:mr-[31px] lg:w-[506px] lg:max-w-[52%] lg:shrink-0 lg:rounded-[20px] lg:px-6 lg:pt-10 lg:pb-8">
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="subject" value="New enquiry from the Crumbelina website" />
+      <input type="hidden" name="from_name" value="Crumbelina website" />
+      <!-- Spam trap: people never see it, bots tick it. -->
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <label class={label}>
         Your Name
-        <input type="text" name="name" autocomplete="name" class:list={[field, 'h-[46px] lg:h-[52px]']} />
+        <input type="text" name="name" autocomplete="name" required class:list={[field, 'h-[46px] lg:h-[52px]']} />
       </label>
       <label class:list={[label, 'mt-4 lg:mt-5']}>
         Phone or email
-        <input type="text" name="contact" class:list={[field, 'h-[46px] lg:h-[52px]']} />
+        <input type="text" name="phone_or_email" required class:list={[field, 'h-[46px] lg:h-[52px]']} />
       </label>
       <label class:list={[label, 'mt-4 lg:mt-5']}>
         What would you like to order?
-        <textarea name="order" class:list={[field, 'h-[104px] resize-y py-2 lg:h-[140px]']}></textarea>
+        <textarea name="order" required class:list={[field, 'h-[104px] resize-y py-2 lg:h-[140px]']}></textarea>
       </label>
-      <button type="button" class="bg-chocolate mt-4 h-[46px] w-full rounded-full text-[15px] font-bold text-white lg:mt-[34px] lg:h-[50px] lg:text-lg">
+      <button type="submit" class="bg-chocolate mt-4 h-[46px] w-full rounded-full text-[15px] font-bold text-white lg:mt-[34px] lg:h-[50px] lg:text-lg">
         Send Message
       </button>
+      <p data-form-status role="status" class="text-label mt-3 text-center text-sm leading-5 empty:mt-0 lg:text-base"></p>
     </form>
   </div>
 </section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = form?.querySelector<HTMLElement>('[data-form-status]');
+
+  if (form && button && status) {
+    const buttonText = button.textContent;
+    let sending = false;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+
+      // Spaces alone satisfy "required", so trim and check again.
+      for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')) {
+        field.value = field.value.trim();
+      }
+      if (!form.reportValidity()) return;
+
+      const data = Object.fromEntries(new FormData(form));
+      // Lets the bakery press Reply when the customer left an email address.
+      const contact = String(data.phone_or_email);
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) data.replyto = contact;
+
+      sending = true;
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = 'Sending…';
+      status.textContent = '';
+
+      try {
+        if (!data.access_key) throw new Error('PUBLIC_WEB3FORMS_KEY is not set');
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+          signal: AbortSignal.timeout(20000),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(`Web3Forms replied ${response.status}`);
+        form.reset();
+        status.textContent = "Thanks! We'll get back to you soon.";
+      } catch (error) {
+        console.error('Contact form:', error);
+        status.textContent = 'Sorry, your message was not sent. Please try again, or call or email us.';
+      } finally {
+        sending = false;
+        button.removeAttribute('aria-disabled');
+        button.textContent = buttonText;
+      }
+    });
+  }
+</script>
