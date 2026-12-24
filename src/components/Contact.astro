@@ -11,13 +11,13 @@ const field =
     <div class="flex flex-col gap-2 lg:max-w-[506px] lg:gap-0">
       <!-- Slightly darker than caramel: #a3532f on blush is 4.46:1, under the 4.5:1 minimum. -->
       <p class="text-caramel-strong tracking-kicker text-xs leading-[17px] font-semibold lg:text-sm lg:leading-[19px]">CONTACT US</p>
-      <h2 id="contact-title" class="font-display text-chocolate text-[clamp(1.6rem,8.4vw,2.0625rem)] leading-[46px] lg:mt-[3px] lg:text-[42px] lg:leading-[74px]">
+      <h2 id="contact-title" class="font-display text-chocolate text-[clamp(1.6rem,8.47vw,2.0625rem)] leading-[46px] lg:mt-[3px] lg:text-[42px] lg:leading-[74px]">
         Let's bake something
       </h2>
       <p class="text-base leading-6 lg:mt-[23px] lg:text-lg lg:leading-[normal]">
         Questions, custom cakes or bulk orders? We'd love to hear from you.
       </p>
-      <ul class="flex flex-col gap-1.5 py-2 text-sm leading-[21px] lg:mt-9 lg:gap-5 lg:py-0 lg:text-lg lg:leading-[25px]">
+      <ul class="flex flex-col gap-1.5 py-2 text-sm leading-[21px] lg:mt-11 lg:gap-5 lg:py-0 lg:text-lg lg:leading-[25px]">
         {
           contact.details.map((detail) => (
             <li>
@@ -33,7 +33,7 @@ const field =
       backend, which has to be agreed first. The button is type="button" so that
       nothing typed here ends up in the page URL.
     -->
-    <form class="rounded-2xl bg-white px-4 pt-[18px] pb-[18px] shadow-[2px_4px_5px_0_#0000002b] lg:w-[506px] lg:max-w-[52%] lg:shrink-0 lg:rounded-[20px] lg:px-6 lg:pt-10 lg:pb-8">
+    <form class="rounded-2xl bg-white px-4 pt-[18px] pb-[18px] shadow-[2px_4px_5px_0_#0000002b] lg:mr-[31px] lg:w-[506px] lg:max-w-[52%] lg:shrink-0 lg:rounded-[20px] lg:px-6 lg:pt-10 lg:pb-8">
       <label class={label}>
         Your Name
         <input type="text" name="name" autocomplete="name" class:list={[field, 'h-[46px] lg:h-[52px]']} />
