@@ -3,8 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import { loadEnv } from 'vite';
 
-// TODO: set the SITE_URL environment variable (e.g. https://your-domain.com) once
-// the domain is known. It enables the canonical URL and Open Graph image tags.
+// SITE_URL (https://crumbelina.in) enables the canonical URL, Open Graph image and sitemap.
 // Read from the environment (Cloudflare build variables) or from a local .env file.
 const env = loadEnv('production', process.cwd(), '');
 const site = process.env.SITE_URL || env.SITE_URL || undefined;

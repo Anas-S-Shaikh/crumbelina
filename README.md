@@ -56,7 +56,7 @@ variables (they are read when the site is built).
 | `PUBLIC_GA_ID` | Google Analytics 4 measurement ID. No script is added when empty. |
 | `PUBLIC_CLARITY_ID` | Microsoft Clarity project ID. No script is added when empty. |
 | `PUBLIC_WEB3FORMS_KEY` | Web3Forms access key. The contact form shows an error on sending when empty. |
-| `SITE_URL` | Full site address. Enables the canonical URL and Open Graph image. |
+| `SITE_URL` | Full site address. `https://crumbelina.in` in production. Enables the canonical URL, Open Graph image and sitemap. |
 
 ## Contact form
 
@@ -78,6 +78,7 @@ To change the receiving address, create a new key with that address and replace 
 | Headings and paragraphs | the matching file in `src/components/` |
 | Page title and description | `src/pages/index.astro` |
 | Images | replace files in `src/assets/images/` |
+| Pages listed for search engines | `src/pages/sitemap.xml.ts` |
 | Colours and fonts | `src/styles/global.css`, `astro.config.mjs` |
 
 ## Not finished yet
@@ -86,4 +87,3 @@ To change the receiving address, create a new key with that address and replace 
 - "View full menu" opens a "Coming soon" page (`src/pages/menu.astro`) until the real menu is ready.
 - The Facebook and story video links are empty (`src/data/site.ts`). The story section uses the hero cupcake photo as a placeholder until the designer sends the video and its cover image.
 - The contact email and address look like placeholders and should be confirmed.
-- Once the domain is known: set `SITE_URL`, add a sitemap and list it in `public/robots.txt`.
