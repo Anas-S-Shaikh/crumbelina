@@ -1,29 +1,67 @@
 ---
-// TODO: placeholder page, not in the design. Replace it when the full menu is ready.
 import Layout from '../layouts/Layout.astro';
 import Announcement from '../components/Announcement.astro';
 import Header from '../components/Header.astro';
+import ProductCard from '../components/ProductCard.astro';
 import Footer from '../components/Footer.astro';
+import { categories, products } from '../data/site';
+
+const filters = ['All treats', ...categories];
 ---
 
 <Layout
-  title="Full menu | Crumbelina Artisan Bakery"
-  description="Our full menu is coming soon."
-  noindex
+  title="Our menu | Crumbelina Artisan Bakery"
+  description="Cookies, brownies and jar cakes from Crumbelina, baked in small batches."
 >
   <div class="flex min-h-dvh flex-col">
     <div id="top" class="on-dark">
       <Announcement />
     </div>
     <Header />
-    <main class="flex grow flex-col items-center justify-center px-5 py-20 text-center">
-      <p class="text-caramel tracking-kicker text-xs leading-[17px] font-semibold lg:text-sm lg:leading-[19px]">OUR MENU</p>
-      <h1 class="font-display text-chocolate mt-2 text-[2.875rem] leading-[1.4] lg:text-[4.6875rem]">Coming soon</h1>
-      <p class="text-muted mt-3 text-base leading-6 lg:mt-8 lg:text-lg">Our full menu is on its way.</p>
-      <a href="/" class="border-cocoa text-cocoa mt-8 flex h-11 items-center justify-center rounded-full border px-8 text-[15px] font-bold lg:h-[50px] lg:text-lg">
-        Back to home
-      </a>
+    <main class="max-w-page mx-auto w-full grow px-5 pt-11 pb-[22px] max-lg:max-w-[600px] lg:max-w-[1200px] lg:px-10 lg:pt-[31px] lg:pb-[75px]">
+      <div class="flex flex-col gap-1 text-center lg:gap-0">
+        <p class="text-caramel tracking-kicker text-xs leading-[17px] font-semibold lg:text-sm lg:leading-[19px]">OUR MENU</p>
+        <h1 class="font-display text-chocolate text-[clamp(1.6rem,8.2vw,2rem)] leading-[44px] lg:-mt-[7px] lg:text-[42px] lg:leading-[100px]">
+          Sweet little favourites
+        </h1>
+      </div>
+
+      <!-- Scrolls sideways on phones, as in the design. The outer padding keeps focus rings visible. -->
+      <div role="group" aria-label="Filter treats" data-filters class="-mx-5 mt-[26px] flex gap-[11px] overflow-x-auto px-5 py-2 [scrollbar-width:none] lg:mt-0.5 lg:justify-center lg:gap-5">
+        {
+          filters.map((label, i) => (
+            <button
+              type="button"
+              data-filter={i === 0 ? '' : label}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              class:list={[
+                'border-cocoa text-cocoa aria-pressed:border-chocolate aria-pressed:bg-chocolate h-[38px] shrink-0 cursor-pointer rounded-full border text-xs font-bold transition-colors aria-pressed:text-white lg:h-[50px] lg:text-base',
+                i === 0 ? 'w-[106px] lg:w-[140px]' : 'w-[91px] lg:w-[120px]',
+              ]}
+            >
+              {label}
+            </button>
+          ))
+        }
+      </div>
+
+      <ul class="mt-3.5 grid gap-5 lg:mt-[42px] lg:grid-cols-3 lg:gap-[24.5px]">
+        {products.map((product) => <li data-category={product.category ?? ''}><ProductCard product={product} heading="h2" /></li>)}
+      </ul>
     </main>
     <Footer behind="bg-cream" />
   </div>
 </Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-category]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      items.forEach((item) => {
+        item.hidden = !!button.dataset.filter && item.dataset.category !== button.dataset.filter;
+      });
+    }),
+  );
+</script>

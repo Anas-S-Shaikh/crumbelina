@@ -1,13 +1,17 @@
 // Page content, as written in the Figma design. Edit this file to update the site.
 import type { ImageMetadata } from 'astro';
-import cookie from '../assets/images/choco-chunk-cookie.jpg';
-import brownie from '../assets/images/hazelnut-brownie.jpg';
-import cupcake from '../assets/images/cream-swirl-cupcake.jpg';
+import classicCookies from '../assets/images/classic-chocochip-cookies.jpg';
+import doubleCookies from '../assets/images/double-chocochip-cookies.jpg';
+import plumCake from '../assets/images/loaded-plum-cake.jpg';
+import pineappleJar from '../assets/images/pineapple-jar-cake.jpg';
+import cherryJar from '../assets/images/cherry-jar-cake.jpg';
+import blueberryJar from '../assets/images/blueberry-jar-cake.jpg';
+import fudgyBrownie from '../assets/images/fudgy-chocolate-brownie.jpg';
 
 export const links = {
   instagram: 'https://www.instagram.com/crumbelina.in', // from the designer
-  facebook: '', // TODO: Facebook page URL (not given in the design)
-  fullMenu: '/menu/', // TODO: "Coming soon" page for now; replace with the real menu
+  facebook: 'https://www.facebook.com/profile.php?id=61597168242446',
+  fullMenu: '/menu/', // product list page
   storyVideo: '', // TODO: "Our Story" video URL (not given in the design)
 };
 
@@ -24,48 +28,88 @@ export const highlights = [
   'Made with love',
 ];
 
+export const categories = ['Cookies', 'Brownies', 'Jar Cakes'] as const;
+
 export interface Product {
   name: string;
-  description: string;
-  price: string;
+  /** Leave out to list the product under "All treats" only. */
+  category?: (typeof categories)[number];
   image: ImageMetadata;
   alt: string;
-  /** Tailwind classes reproducing the crop used in the design (mobile, then desktop). */
-  crop: string;
+  /** Pack sizes and prices. Leave out to show the product as "Coming soon". */
+  packs?: { size: string; price: string }[];
 }
 
+// TODO: the photos are captured from the Figma canvas; replace them with the original files.
+// TODO: add "Cakey walnut brownie", "Walnut chocolate brownies" and "Hazelnut chocolate brownies"
+// (all Brownies, coming soon) once their photos are ready.
 export const products: Product[] = [
   {
-    name: 'Choco Chunk Cookie',
-    description: 'Golden edges, gooey Centre, big chocolate chunks.',
-    price: '₹99',
-    image: cookie,
-    alt: 'A stack of chocolate chunk cookies on a pink background',
-    crop: 'object-center lg:object-[50%_47%]',
+    name: 'Classic Chocochips cookies',
+    category: 'Cookies',
+    image: classicCookies,
+    alt: 'A stack of golden chocolate chip cookies on baking paper',
+    packs: [
+      { size: 'Pack of 4', price: '₹130' },
+      { size: 'Pack of 10', price: '₹280' },
+    ],
   },
   {
-    name: 'Fudgy Hazelnut Brownie',
-    description: 'Dense, rich and topped with crunchy hazelnuts.',
-    price: '₹189',
-    image: brownie,
-    alt: 'A square hazelnut brownie on a white plate with a black spoon',
-    crop: 'object-[50%_33%] lg:object-[50%_29%] lg:origin-[50%_29%] lg:scale-[1.136]',
+    name: 'Double chocochips cookies',
+    category: 'Cookies',
+    image: doubleCookies,
+    alt: 'A stack of dark chocolate cookies topped with chocolate chips',
+    packs: [
+      { size: 'Pack of 4', price: '₹150' },
+      { size: 'Pack of 10', price: '₹320' },
+    ],
   },
   {
-    name: 'Cream Swirl Cupcake',
-    description: 'Soft chocolate sponge with a fluffy vanilla swirl.',
-    price: '₹199',
-    image: cupcake,
-    alt: 'Cupcakes topped with tall blue swirls of cream',
-    crop: 'object-center',
+    name: 'Loaded plum cake',
+    image: plumCake,
+    alt: 'A sliced plum cake topped with cashews, almonds and cherries',
+    packs: [
+      { size: '1 Plum cake', price: '₹450' },
+      { size: '2 Plum cake', price: '₹880' },
+    ],
+  },
+  {
+    name: 'Pineapple Jar cake',
+    category: 'Jar Cakes',
+    image: pineappleJar,
+    alt: 'A jar layered with sponge, cream and pineapple',
+  },
+  {
+    name: 'Cherry Jar Cake',
+    category: 'Jar Cakes',
+    image: cherryJar,
+    alt: 'A jar layered with chocolate sponge, cream and cherries',
+  },
+  {
+    name: 'Blue Berry Jar Cake',
+    category: 'Jar Cakes',
+    image: blueberryJar,
+    alt: 'A jar layered with sponge, cream and blueberries',
+  },
+  {
+    name: 'Fudgy chocolate Brownie',
+    category: 'Brownies',
+    image: fudgyBrownie,
+    alt: 'Fudgy chocolate brownies with sea salt on baking paper',
   },
 ];
 
+/** Shown on the home page. */
+export const featured = products.slice(0, 3);
+
+/** Desktop hero slider, in order. */
+export const heroSlides = products.slice(0, 3).map(({ image, alt }) => ({ image, alt }));
+
 export const contact = {
-  // TODO: confirm the email and address; they look like placeholders.
+  // TODO: confirm the address; it looks like a placeholder.
   details: [
     { label: 'Phone / Whatsapp', value: '+91 7838365175' },
-    { label: 'Email', value: 'crumbelina@support.com' },
+    { label: 'Email', value: 'support@crumbelina.in' },
     { label: 'Address', value: '7th sector, gurugram' },
     { label: 'Opening Hours', value: '11am to 10pm' },
   ],

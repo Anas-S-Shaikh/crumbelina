@@ -1,6 +1,6 @@
 ---
 import ProductCard from './ProductCard.astro';
-import { links, products } from '../data/site';
+import { featured, links } from '../data/site';
 
 const MenuTag = links.fullMenu ? 'a' : 'button';
 ---
@@ -13,8 +13,8 @@ const MenuTag = links.fullMenu ? 'a' : 'button';
     </h2>
   </div>
 
-  <ul class="grid w-full gap-3.5 lg:grid-cols-3 lg:gap-[24.5px]">
-    {products.map((product) => <li><ProductCard product={product} /></li>)}
+  <ul class="grid w-full gap-5 lg:grid-cols-3 lg:gap-[24.5px]">
+    {featured.map((product) => <li><ProductCard product={product} /></li>)}
   </ul>
 
   <!-- The destination is links.fullMenu in src/data/site.ts. -->

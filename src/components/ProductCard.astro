@@ -4,24 +4,51 @@ import type { Product } from '../data/site';
 
 interface Props {
   product: Product;
+  /** Heading level: h3 under a section heading, h2 directly under the page title. */
+  heading?: 'h2' | 'h3';
 }
 
-const { name, description, price, image, alt, crop } = Astro.props.product;
+const { product, heading: Heading = 'h3' } = Astro.props;
+const { name, image, alt, packs } = product;
 ---
 
-<article class="border-caramel flex h-full flex-col gap-3 overflow-hidden rounded-2xl border bg-white px-3 pt-3 pb-[15px] lg:min-h-[506px] lg:gap-5 lg:rounded-[20px] lg:px-[19px] lg:pt-[19px]">
-  <div class="h-[220px] overflow-hidden rounded-[14px] bg-[#d1d1d1] lg:h-[280px] lg:rounded-[20px]">
+<!-- Mobile: photo beside the text. Desktop: photo on top. -->
+<article class="border-caramel relative flex h-full min-h-[159px] gap-[15px] rounded-[20px] border bg-white pt-5 pr-3 pb-[19px] pl-[7px] lg:min-h-[506px] lg:flex-col lg:gap-0 lg:px-[18px] lg:pt-[19px] lg:pb-[19px]">
+  <div class="h-[118px] w-[clamp(96px,31.5vw,123px)] shrink-0 overflow-hidden rounded-[14px] bg-[#d1d1d1] lg:h-[280px] lg:w-full lg:rounded-[20px]">
     <Image
       src={image}
       alt={alt}
-      widths={[360, 540, 720, image.width]}
-      sizes="(min-width: 1024px) 317px, (min-width: 640px) 534px, calc(100vw - 66px)"
-      class:list={['size-full object-cover', crop]}
+      widths={[246, 369, 634, image.width]}
+      sizes="(min-width: 1024px) 317px, 123px"
+      class="size-full object-cover"
     />
   </div>
-  <div class="flex flex-col gap-1 px-1 lg:px-0">
-    <h3 class="text-xl leading-[27px] font-bold lg:text-[22px] lg:leading-[30px]">{name}</h3>
-    <p class="text-muted text-[15px] leading-[21px] lg:mt-1.5 lg:min-h-[49px] lg:text-lg lg:leading-[normal]">{description}</p>
-    <p class="text-xl leading-[27px] font-bold lg:mt-[21px] lg:text-[28px] lg:leading-[38px]">{price}</p>
+
+  {
+    !packs && (
+      <p class="bg-chocolate absolute top-[11px] -left-px flex h-[26px] items-center rounded-r-md px-[11px] text-xs max-[379px]:px-2 max-[379px]:text-[10px] font-semibold tracking-[0.12em] text-white lg:top-[314px] lg:h-[37px] lg:rounded-r-lg lg:pr-[13px] lg:pl-5 lg:text-base">
+        COMING SOON
+      </p>
+    )
+  }
+
+  <div class="flex min-w-0 grow flex-col">
+    <Heading class:list={['text-base leading-[22px] font-bold lg:text-[22px] lg:leading-6', packs ? 'lg:mt-5' : 'mt-1.5 lg:mt-16']}>{name}</Heading>
+    {
+      packs ? (
+        <ul class="mt-auto grid max-w-[191px] grid-cols-2 gap-2 pt-2 min-[380px]:gap-[15px] lg:mt-[25px] lg:max-w-none lg:grid-cols-1 lg:gap-[15px] lg:pt-0">
+          {packs.map(({ size, price }) => (
+            <li class="border-caramel bg-shell flex h-[61px] flex-col items-center justify-center gap-[5px] rounded-lg border lg:-mx-px lg:h-[47px] lg:flex-row lg:justify-between lg:px-5">
+              <span class="text-[clamp(0.6875rem,3.55vw,0.875rem)] leading-[19px] font-medium whitespace-nowrap lg:text-lg">{size}</span>
+              <span class="text-base leading-[22px] font-bold lg:text-xl">{price}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="border-caramel bg-shell mt-11 -ml-1 flex h-[34px] w-[118px] items-center justify-center rounded-lg border border-dashed text-sm font-medium lg:mx-auto lg:mt-[52px] lg:h-[46px] lg:w-[154px] lg:text-lg">
+          Stay tuned&nbsp;<span aria-hidden="true">✦</span>
+        </p>
+      )
+    }
   </div>
 </article>

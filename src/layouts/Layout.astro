@@ -7,11 +7,9 @@ import ogSource from '../assets/images/hero-cupcakes.png';
 interface Props {
   title: string;
   description: string;
-  /** Keeps unfinished pages out of search results. */
-  noindex?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description } = Astro.props;
 
 // Absolute URLs need the domain (SITE_URL, see astro.config.mjs).
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -26,7 +24,6 @@ const ogImage = og && Astro.site ? new URL(og.src, Astro.site).href : undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#692d14" />
     {canonical && <link rel="canonical" href={canonical} />}
 
