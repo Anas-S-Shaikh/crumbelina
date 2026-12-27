@@ -1,10 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { links } from '../data/site';
-import placeholder from '../assets/images/hero-cupcakes.png';
+import photo from '../assets/images/our-story.jpg';
 import playControl from '../assets/icons/play-control.svg';
-
-const PlayTag = links.storyVideo ? 'a' : 'button';
 ---
 
 <section id="our-story" aria-labelledby="story-title" class="max-w-page mx-auto flex flex-col items-center gap-5 px-5 pt-2 pb-11 max-lg:max-w-[600px] lg:max-w-[1200px] lg:flex-row-reverse lg:items-start lg:justify-end lg:gap-[clamp(3rem,8.9vw,114px)] lg:px-10 lg:pt-0 lg:pb-[87px]">
@@ -18,27 +16,21 @@ const PlayTag = links.storyVideo ? 'a' : 'button';
     </p>
   </div>
 
-  <!--
-    TODO: the designer will send the video and its cover image. Until then the cupcake photo is a
-    placeholder (as the designer asked). Replace it with the cover image, and set links.storyVideo
-    in src/data/site.ts.
-  -->
+  <!-- The play button is hidden in the updated design. It appears once links.storyVideo is set in src/data/site.ts. -->
   <div class="border-chocolate bg-caramel relative flex h-[313px] w-[248px] shrink-0 items-center justify-center overflow-hidden rounded-t-[142px] border-[5px] lg:ml-[69px] lg:h-[440px] lg:w-[349px] lg:rounded-t-[200px] lg:border-[7px]">
     <Image
-      src={placeholder}
-      alt=""
-      widths={[248, 349, 500]}
+      src={photo}
+      alt="A baker holding a tray of freshly baked chocolate chip cookies"
+      widths={[248, 349, 496, photo.width]}
       sizes="(min-width: 1024px) 349px, 248px"
       class="absolute inset-0 size-full object-cover"
     />
-    <PlayTag
-      class="relative rounded-full"
-      {...links.storyVideo
-        ? { href: links.storyVideo, target: '_blank', rel: 'noopener noreferrer' }
-        : { type: 'button' }}
-      aria-label="Play our story video"
-    >
-      <img src={playControl.src} alt="" width="100" height="100" />
-    </PlayTag>
+    {
+      links.storyVideo && (
+        <a class="relative rounded-full" href={links.storyVideo} target="_blank" rel="noopener noreferrer" aria-label="Play our story video">
+          <img src={playControl.src} alt="" width="100" height="100" />
+        </a>
+      )
+    }
   </div>
 </section>

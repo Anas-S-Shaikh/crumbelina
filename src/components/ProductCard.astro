@@ -26,7 +26,7 @@ const { name, image, alt, packs } = product;
 
   {
     !packs && (
-      <p class="bg-chocolate absolute top-[11px] -left-px flex h-[26px] items-center rounded-r-md px-[11px] text-xs max-[379px]:px-2 max-[379px]:text-[10px] font-semibold tracking-[0.12em] text-white lg:top-[314px] lg:h-[37px] lg:rounded-r-lg lg:pr-[13px] lg:pl-5 lg:text-base">
+      <p class="bg-chocolate absolute top-[11px] -left-px flex h-[26px] items-center rounded-r-lg pr-3 pl-2.5 text-xs font-bold text-white max-[379px]:px-2 max-[379px]:text-[10px] lg:top-[314px] lg:h-[37px] lg:pr-[13px] lg:pl-5 lg:text-base lg:tracking-[0.1em]">
         COMING SOON
       </p>
     )
@@ -39,13 +39,13 @@ const { name, image, alt, packs } = product;
         <ul class="mt-auto grid max-w-[191px] grid-cols-2 gap-2 pt-2 min-[380px]:gap-[15px] lg:mt-[25px] lg:max-w-none lg:grid-cols-1 lg:gap-[15px] lg:pt-0">
           {packs.map(({ size, price }) => (
             <li class="border-caramel bg-shell flex h-[61px] flex-col items-center justify-center gap-[5px] rounded-lg border lg:-mx-px lg:h-[47px] lg:flex-row lg:justify-between lg:px-5">
-              <span class="text-[clamp(0.6875rem,3.55vw,0.875rem)] leading-[19px] font-medium whitespace-nowrap lg:text-lg">{size}</span>
+              <span class="text-[clamp(0.6875rem,3.55vw,0.875rem)] leading-[19px] font-semibold whitespace-nowrap lg:text-lg">{size}</span>
               <span class="text-base leading-[22px] font-bold lg:text-xl">{price}</span>
             </li>
           ))}
         </ul>
       ) : (
-        <p class="border-caramel bg-shell mt-11 -ml-1 flex h-[34px] w-[118px] items-center justify-center rounded-lg border border-dashed text-sm font-medium lg:mx-auto lg:mt-[52px] lg:h-[46px] lg:w-[154px] lg:text-lg">
+        <p class="border-caramel bg-shell mt-auto mb-[11px] -ml-1 flex h-[34px] w-[118px] items-center justify-center rounded-lg border border-dashed text-sm font-semibold lg:mx-auto lg:mt-[52px] lg:mb-0 lg:h-[46px] lg:w-[154px] lg:text-lg">
           Stay tuned&nbsp;<span aria-hidden="true">✦</span>
         </p>
       )

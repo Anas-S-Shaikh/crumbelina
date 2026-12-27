@@ -7,12 +7,18 @@ import pineappleJar from '../assets/images/pineapple-jar-cake.jpg';
 import cherryJar from '../assets/images/cherry-jar-cake.jpg';
 import blueberryJar from '../assets/images/blueberry-jar-cake.jpg';
 import fudgyBrownie from '../assets/images/fudgy-chocolate-brownie.jpg';
+import cakeyWalnutBrownie from '../assets/images/cakey-walnut-brownie.jpg';
+import walnutBrownies from '../assets/images/walnut-chocolate-brownies.jpg';
+import hazelnutBrownies from '../assets/images/hazelnut-chocolate-brownies.jpg';
+import heroClassic from '../assets/images/hero-classic-chocochip-cookies.jpg';
+import heroDouble from '../assets/images/hero-double-chocochip-cookies.jpg';
+import heroPlum from '../assets/images/hero-loaded-plum-cake.jpg';
 
 export const links = {
   instagram: 'https://www.instagram.com/crumbelina.in', // from the designer
   facebook: 'https://www.facebook.com/profile.php?id=61597168242446',
   fullMenu: '/menu/', // product list page
-  storyVideo: '', // TODO: "Our Story" video URL (not given in the design)
+  storyVideo: '', // optional: adds a play button to "Our Story" (hidden in the current design)
 };
 
 export const nav = [
@@ -40,9 +46,6 @@ export interface Product {
   packs?: { size: string; price: string }[];
 }
 
-// TODO: the photos are captured from the Figma canvas; replace them with the original files.
-// TODO: add "Cakey walnut brownie", "Walnut chocolate brownies" and "Hazelnut chocolate brownies"
-// (all Brownies, coming soon) once their photos are ready.
 export const products: Product[] = [
   {
     name: 'Classic Chocochips cookies',
@@ -97,13 +100,31 @@ export const products: Product[] = [
     image: fudgyBrownie,
     alt: 'Fudgy chocolate brownies with sea salt on baking paper',
   },
+  {
+    name: 'Cakey walnut brownie',
+    category: 'Brownies',
+    image: cakeyWalnutBrownie,
+    alt: 'A thick walnut brownie on baking paper',
+  },
+  {
+    name: 'Walnut chocolate brownies',
+    category: 'Brownies',
+    image: walnutBrownies,
+    alt: 'Chocolate brownies topped with walnuts on baking paper',
+  },
+  {
+    name: 'Hazelnut chocolate brownies',
+    category: 'Brownies',
+    image: hazelnutBrownies,
+    alt: 'Chocolate brownies topped with hazelnuts on baking paper',
+  },
 ];
 
 /** Shown on the home page. */
 export const featured = products.slice(0, 3);
 
 /** Desktop hero slider, in order. */
-export const heroSlides = products.slice(0, 3).map(({ image, alt }) => ({ image, alt }));
+export const heroSlides = [heroClassic, heroDouble, heroPlum].map((image, i) => ({ image, alt: products[i].alt }));
 
 export const contact = {
   // TODO: confirm the address; it looks like a placeholder.

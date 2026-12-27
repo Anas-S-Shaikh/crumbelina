@@ -84,7 +84,5 @@ To change the receiving address, create a new key with that address and replace 
 ## Not finished yet
 
 - The contact form needs `PUBLIC_WEB3FORMS_KEY`, and its sending, success and error wording needs approval (it is not in the design).
-- The product photos were captured from the Figma canvas. Replace them with the original files.
-- Three brownies in the desktop product list are left out until their photos are ready (see the note in `src/data/site.ts`).
-- The story video link is empty (`src/data/site.ts`). The story section uses the hero cupcake photo as a placeholder until the designer sends the video and its cover image.
+- "Our Story" shows a photo with no play button, as in the updated desktop design. Setting `storyVideo` in `src/data/site.ts` adds the button.
 - The address looks like a placeholder and should be confirmed.
