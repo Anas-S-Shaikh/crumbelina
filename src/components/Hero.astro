@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import hero from '../assets/images/hero-cupcakes.png';
 import { heroSlides } from '../data/site';
 ---
 
@@ -19,27 +18,20 @@ import { heroSlides } from '../data/site';
     </div>
 
     <div class="border-chocolate aspect-[350/272] overflow-hidden rounded-[14px] border-2 shadow-[2px_8px_0_0_var(--color-chocolate)] lg:-mt-[23px] lg:mr-[19px] lg:aspect-auto lg:h-[394px] lg:w-[508px] lg:max-w-[50%] lg:shrink-0 lg:rounded-[20px]">
-      <!-- The mobile frame shows one photo; the desktop frames show a three-photo slider. -->
-      <Image
-        src={hero}
-        alt="A box of twelve cupcakes topped with swirls of cream, berries and flowers"
-        widths={[360, 540, 692]}
-        sizes="(min-width: 1024px) 1px, (min-width: 640px) 560px, calc(100vw - 40px)"
-        loading="eager"
-        fetchpriority="high"
-        class="size-full object-cover lg:hidden"
-      />
-      <div class="relative hidden size-full lg:block">
+      <!-- The Figma mobile frame shows one photo; the client asked for the desktop slider on phones too. -->
+      <div class="relative size-full">
         {
           heroSlides.map(({ image, alt }, i) => (
             <Image
               src={image}
               alt={alt}
-              widths={[508, 762, image.width]}
-              sizes="508px"
+              widths={[360, 508, 762, image.width]}
+              sizes="(min-width: 1024px) 508px, (min-width: 640px) 560px, calc(100vw - 40px)"
+              loading="eager"
+              fetchpriority={i === 0 ? 'high' : 'low'}
               data-slide
               aria-hidden={i === 0 ? undefined : 'true'}
-              class="absolute inset-0 size-full object-cover transition-opacity duration-700 aria-hidden:opacity-0 motion-reduce:transition-none"
+              class="absolute inset-0 size-full object-cover transition-opacity duration-500 aria-hidden:opacity-0 motion-reduce:transition-none"
             />
           ))
         }
@@ -47,7 +39,7 @@ import { heroSlides } from '../data/site';
     </div>
   </div>
 
-  <div role="group" aria-label="Choose a photo" class="absolute top-[198px] right-[3px] hidden lg:block">
+  <div role="group" aria-label="Choose a photo" class="absolute bottom-0 left-1/2 flex -translate-x-1/2 lg:top-[198px] lg:right-[3px] lg:bottom-auto lg:left-auto lg:block lg:translate-x-0">
     {
       heroSlides.map((_, i) => (
         <button
@@ -76,13 +68,14 @@ import { heroSlides } from '../data/site';
     dots.forEach((dot, i) => (i === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
   };
 
-  // Changes every 5 seconds. Waits while hovered or focused, and stops for good once a dot is used
+  // Changes every 3.5 seconds. Waits while hovered (mouse only) or focused, and stops for good once a dot is used
   // or when the visitor prefers reduced motion.
+  const canHover = matchMedia('(hover: hover)').matches;
   let timer: number | undefined;
   if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     timer = window.setInterval(() => {
-      if (!slider?.matches(':hover, :focus-within')) show((current + 1) % slides.length);
-    }, 5000);
+      if (!slider?.matches(canHover ? ':hover, :focus-within' : ':focus-within')) show((current + 1) % slides.length);
+    }, 3500);
   }
   dots.forEach((dot, i) =>
     dot.addEventListener('click', () => {
